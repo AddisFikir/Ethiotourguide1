@@ -1,0 +1,2707 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETHIO TOUR GUIDE CO-OPERATIVE - Premium Travel Experiences</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === CSS VARIABLES & RESET === */
+        :root {
+            --primary: #2c5530;
+            --secondary: #d4af37;
+            --accent: #8b4513;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --text: #333333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #1e3a21;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* === HEADER & NAVIGATION === */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 26, 26, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            top: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: var(--dark);
+            border-radius: 12px;
+            margin: 0 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            line-height: 1.3;
+            text-align: center;
+        }
+        .logo span {
+            display: block;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons a {
+            margin-left: 15px;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .login {
+            color: var(--white);
+            border: 1px solid var(--secondary);
+        }
+
+        .login:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .register {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .register:hover {
+            background-color: #b8941f;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            color: var(--white);
+        }
+
+        .user-info span {
+            margin-right: 15px;
+        }
+
+        .logout-btn {
+            background-color: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 2px solid var(--secondary);
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        .lang-btn.active {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .lang-btn:hover {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--white);
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+            color: var(--white);
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #b8941f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === LANGUAGE CONTENT === */
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        /* === DESTINATIONS SECTION === */
+        .destinations {
+            padding: 80px 0;
+            background-color: var(--light);
+            color: var(--text);
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .section-title span {
+            color: var(--secondary);
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .destination-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .destination-content {
+            padding: 20px;
+        }
+
+        .destination-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* === HOTELS SECTION === */
+        .hotels {
+            padding: 80px 0;
+            background-color: var(--light);
+            color: var(--text);
+        }
+
+        .hotels-scroll-container {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .hotels-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 1rem 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .hotels-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hotel-card {
+            min-width: 300px;
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .hotel-info {
+            padding: 1.5rem;
+        }
+
+        .hotel-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .hotel-feature {
+            background: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .hotel-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .hotel-rating {
+            color: var(--secondary);
+            margin: 0.5rem 0;
+        }
+
+        /* === TRANSPORTATION SECTION === */
+        .transportation {
+            padding: 80px 0;
+            background-color: var(--dark);
+        }
+
+        .transport-scroll-container {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .transport-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 1rem 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .transport-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .transport-card {
+            min-width: 300px;
+            background-color: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            color: var(--text);
+        }
+
+        .transport-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        .transport-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .transport-info {
+            padding: 1.5rem;
+        }
+
+        .transport-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .feature {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .transport-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .scroll-btn:hover {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .scroll-left {
+            left: -25px;
+        }
+
+        .scroll-right {
+            right: -25px;
+        }
+
+        /* === GUIDES SECTION === */
+        .guides {
+            padding: 80px 0;
+            background-color: var(--light);
+            color: var(--text);
+        }
+
+        .guides-scroll-container {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .guides-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 1rem 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .guides-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .guide-card {
+            min-width: 300px;
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        .guide-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .guide-info {
+            padding: 1.5rem;
+        }
+
+        .guide-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .guide-feature {
+            background: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .guide-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .guide-rating {
+            color: var(--secondary);
+            margin: 0.5rem 0;
+        }
+
+        /* === BOOKING FORM === */
+        .booking-section {
+            padding: 80px 0;
+            background-color: var(--dark);
+        }
+
+        .booking-form {
+            background-color: var(--light);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            color: var(--text);
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .form-group {
+            flex: 1 0 300px;
+            padding: 0 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #1e3a21;
+        }
+
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .booking-summary {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--secondary);
+        }
+
+        /* === PAYMENT SECTION === */
+        .payment-section {
+            padding: 80px 0;
+            background-color: var(--light);
+            color: var(--text);
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .payment-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 150px;
+            height: 100px;
+            background-color: var(--white);
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+            padding: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .payment-method:hover, .payment-method.active {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .payment-method span {
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--text);
+        }
+
+        .payment-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+
+        .payment-form.active {
+            display: block;
+        }
+
+        /* === PREMIUM SECTION === */
+        .premium-section {
+            padding: 80px 0;
+            background-color: var(--dark);
+        }
+
+        .premium-card {
+            background-color: var(--light);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text);
+        }
+
+        .premium-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .premium-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .premium-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .premium-features li:last-child {
+            border-bottom: none;
+        }
+
+        .premium-features i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        /* === RATING SECTION === */
+        .rating-section {
+            padding: 80px 0;
+            background-color: var(--light);
+            color: var(--text);
+        }
+
+        .rating-card {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .rating-star {
+            font-size: 2.5rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .rating-star.active {
+            color: var(--secondary);
+        }
+
+        .rating-star:hover {
+            color: var(--secondary);
+        }
+
+        /* === MODAL STYLES === */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--dark);
+            padding: 40px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--secondary);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: var(--white);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .switch-form a {
+            color: var(--secondary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: var(--dark);
+            padding: 60px 0 20px;
+            border-top: 1px solid #444;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: var(--dark);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: right 0.5s;
+                z-index: 1001;
+                border-radius: 0;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .navbar {
+                padding: 12px 20px;
+                margin: 0 15px;
+            }
+
+            .payment-method {
+                width: 130px;
+                height: 90px;
+            }
+
+            .scroll-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .booking-form, .payment-form, .premium-card {
+                padding: 20px;
+            }
+
+            .navbar {
+                padding: 10px 15px;
+                margin: 0 10px;
+            }
+
+            .payment-method {
+                width: 120px;
+                height: 85px;
+            }
+
+            .payment-method i {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">ETHIO TOUR GUIDE<br><span>CO-OPERATIVE</span></a>
+                
+                <ul class="nav-links">
+                    <li><a href="#" data-en="Home" data-am="መግቢያ">Home</a></li>
+                    <li><a href="#destinations" data-en="Destinations" data-am="ቦታዎች">Destinations</a></li>
+                    <li><a href="#hotels" data-en="Hotels" data-am="ሆቴሎች">Hotels</a></li>
+                    <li><a href="#guides" data-en="Our Guides" data-am="መሪዎቻችን">Our Guides</a></li>
+                    <li><a href="#transport" data-en="Transport" data-am="መጓጓዣ">Transport</a></li>
+                    <li><a href="#booking" data-en="Book Now" data-am="ያስይዙ">Book Now</a></li>
+                    <li><a href="#premium" data-en="Premium" data-am="ፕሪሚየም">Premium</a></li>
+                    <li class="language-switcher">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="am">AM</button>
+                    </li>
+                </ul>
+                
+                <div class="auth-buttons">
+                    <a class="login" id="login-btn">Login</a>
+                    <a class="register" id="register-btn">Register</a>
+                </div>
+                
+                <div class="user-info" id="user-info">
+                    <span id="user-name">Welcome, User</span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+                
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login">&times;</span>
+            <h2 class="modal-title">Login to Your Account</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+                <div class="switch-form">
+                    <p>Don't have an account? <a id="switch-to-register">Register here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-register">&times;</span>
+            <h2 class="modal-title">Create Your Account</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" class="form-control" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" class="form-control" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+                <div class="switch-form">
+                    <p>Already have an account? <a id="switch-to-login">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <video autoplay muted loop class="hero-video">
+            <source src="lalibela-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-content">
+            <div class="lang-content active" data-lang="en">
+                <h1>Welcome to <span>Lalibela</span></h1>
+                <p>Discover the magnificent rock-hewn churches, spiritual heritage, and ancient wonders of Ethiopia's holy city</p>
+                <a href="#booking" class="cta-button">Book Your Pilgrimage Now</a>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h1>ወደ <span>ላሊበላ</span> እንኳን በደህና መጡ</h1>
+                <p>የኢትዮጵያን ቅድስት ከተማ አስደናቂ በአለት የተፈለፈሉ አብያተ ክርስቲያናት፣ መንፈሳዊ ቅርስ እና ጥንታዊ ድንቆች ያስሱ</p>
+                <a href="#booking" class="cta-button">ጉዞዎን አሁን ያስይዙ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="lang-content active" data-lang="en">
+                <h2 class="section-title">Sacred Sites in <span>Lalibela</span></h2>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h2 class="section-title">በ<span>ላሊበላ</span> የሚገኙ ቅዱሳን ቦታዎች</h2>
+            </div>
+            <div class="destination-grid">
+                <div class="destination-card">
+                    <img src="betemariam.jpg" alt="Bete Maryam Church" class="destination-img">
+                    <div class="destination-content">
+                        <div class="lang-content active" data-lang="en">
+                            <h3 class="destination-title">Bete Maryam</h3>
+                            <p>The oldest and most beautiful of the rock-hewn churches, featuring intricate carvings and ancient frescoes.</p>
+                        </div>
+                        <div class="lang-content" data-lang="am">
+                            <h3 class="destination-title">ቤተ ማርያም</h3>
+                            <p>በአለት የተፈለፈሉ አብያተ ክርስቲያናት ውስጥ በጣም ጥንታዊ እና ቆንጆ የሆነችው፣ ውስብስብ ቅርጻቅርጾች እና ጥንታዊ ሥዕሎች ያሏት።</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="betegiyorgis.jpg" alt="Bete Giyorgis Church" class="destination-img">
+                    <div class="destination-content">
+                        <div class="lang-content active" data-lang="en">
+                            <h3 class="destination-title">Bete Giyorgis</h3>
+                            <p>The most iconic and perfectly preserved cross-shaped church, carved entirely from a single block of rock.</p>
+                        </div>
+                        <div class="lang-content" data-lang="am">
+                            <h3 class="destination-title">ቤተ ጊዮርጊስ</h3>
+                            <p>በጣም ታዋቂው እና ፍጹም በሆነ ሁኔታ የተጠበቀችው የመስቀል ቅርጽ ያላት ቤተክርስቲያን፣ ሙሉ በሙሉ ከአንድ አለት የተቀረጸች።</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="betemanqiros.jpg" alt="Bete Amanuel Church" class="destination-img">
+                    <div class="destination-content">
+                        <div class="lang-content active" data-lang="en">
+                            <h3 class="destination-title">Bete Amanuel</h3>
+                            <p>A magnificent church with architectural style resembling ancient Axumite palaces and royal architecture.</p>
+                        </div>
+                        <div class="lang-content" data-lang="am">
+                            <h3 class="destination-title">ቤተ አማኑኤል</h3>
+                            <p>ጥንታዊ የአክሱም ቤተ መንግሥት እና ንጉሳዊ አርክቴክቸር የሚመስል አስደናቂ ቤተክርስቲያን።</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotels Section -->
+    <section class="hotels" id="hotels">
+        <div class="container">
+            <div class="lang-content active" data-lang="en">
+                <h2 class="section-title">Recommended <span>Hotels</span></h2>
+                <p style="text-align: center; margin-bottom: 30px;">Choose from our selection of comfortable accommodations near the rock churches</p>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h2 class="section-title">የሚመከሩ <span>ሆቴሎች</span></h2>
+                <p style="text-align: center; margin-bottom: 30px;">በአለት አብያተ ክርስቲያናት አቅራቢያ ከሚገኙ ምቹ ሆቴሎቻችን ይምረጡ</p>
+            </div>
+
+            <div class="hotels-scroll-container">
+                <button class="scroll-btn scroll-left">‹</button>
+                <div class="hotels-scroll" id="hotelsScroll">
+                    <!-- Maribela Hotel -->
+                    <div class="hotel-card">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Maribela Hotel" class="hotel-image">
+                        <div class="hotel-info">
+                            <h3>Maribela Hotel</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Luxury hotel with panoramic views of Lalibela, featuring modern amenities and traditional Ethiopian hospitality.</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>የላሊበላን ፓኖራማ እይታ የሚያሳይ ለክህለ ሀገር ሆቴል ከዘመናዊ አገልግሎቶች እና ባህላዊ የኢትዮጵያ አገልግሎት ጋር።</p>
+                            </div>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">🏊 Pool</span>
+                                <span class="hotel-feature">🍽️ Restaurant</span>
+                                <span class="hotel-feature">🛏️ King Bed</span>
+                                <span class="hotel-feature">⭐ 4.6</span>
+                            </div>
+                            <div class="hotel-rating">★★★★★ (4.6/5)</div>
+                            <div class="hotel-price">$130/night</div>
+                            <button class="btn select-hotel" data-hotel="Maribela Hotel" data-price="130" data-type="luxury">
+                                <span class="lang-content active" data-lang="en">Select Hotel</span>
+                                <span class="lang-content" data-lang="am">ሆቴል ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panoramic Hotel -->
+                    <div class="hotel-card">
+                        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Panoramic Hotel" class="hotel-image">
+                        <div class="hotel-info">
+                            <h3>Panoramic Hotel</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Modern hotel with stunning views of the surrounding mountains and easy access to the churches.</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>ዘመናዊ ሆቴል በዙሪያው ያሉትን ተራሮች አስደናቂ እይታ እና ወደ አብያተ ክርስቲያናት ቀላል መዳረሻ ያለው።</p>
+                            </div>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">🛁 Bath</span>
+                                <span class="hotel-feature">📶 WiFi</span>
+                                <span class="hotel-feature">☕ Breakfast</span>
+                                <span class="hotel-feature">⭐ 4.4</span>
+                            </div>
+                            <div class="hotel-rating">★★★★★ (4.4/5)</div>
+                            <div class="hotel-price">$90/night</div>
+                            <button class="btn select-hotel" data-hotel="Panoramic Hotel" data-price="90" data-type="business">
+                                <span class="lang-content active" data-lang="en">Select Hotel</span>
+                                <span class="lang-content" data-lang="am">ሆቴል ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lalibela Lodge -->
+                    <div class="hotel-card">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Lalibela Lodge" class="hotel-image">
+                        <div class="hotel-info">
+                            <h3>Lalibela Lodge</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Cozy lodge near the churches with traditional architecture and authentic Ethiopian atmosphere.</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>ከአብያተ ክርስቲያናት አቅራቢያ የሚገኝ ማራኪ ሎጅ ባህላዊ አርክቴክቸር እና እውነተኛ የኢትዮጵያ ባህል ይዞ ይገኛል።</p>
+                            </div>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">🏛️ Historic</span>
+                                <span class="hotel-feature">🌿 Garden</span>
+                                <span class="hotel-feature">🍴 Cafe</span>
+                                <span class="hotel-feature">⭐ 4.8</span>
+                            </div>
+                            <div class="hotel-rating">★★★★★ (4.8/5)</div>
+                            <div class="hotel-price">$70/night</div>
+                            <button class="btn select-hotel" data-hotel="Lalibela Lodge" data-price="70" data-type="lodge">
+                                <span class="lang-content active" data-lang="en">Select Hotel</span>
+                                <span class="lang-content" data-lang="am">ሆቴል ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Jerusalem Hotel -->
+                    <div class="hotel-card">
+                        <img src="https://images.unsplash.com/photo-1568084680786-a9b9a3e6d6b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Jerusalem Hotel" class="hotel-image">
+                        <div class="hotel-info">
+                            <h3>Jerusalem Hotel</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Comfortable hotel with excellent service, located in the heart of Lalibela town.</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>ምቹ ሆቴል ከፍተኛ አገልግሎት ያለው፣ በላሊበላ ከተማ መሃል የሚገኝ።</p>
+                            </div>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">🛏️ Comfort</span>
+                                <span class="hotel-feature">📶 WiFi</span>
+                                <span class="hotel-feature">☕ Cafe</span>
+                                <span class="hotel-feature">⭐ 4.2</span>
+                            </div>
+                            <div class="hotel-rating">★★★★★ (4.2/5)</div>
+                            <div class="hotel-price">$55/night</div>
+                            <button class="btn select-hotel" data-hotel="Jerusalem Hotel" data-price="55" data-type="standard">
+                                <span class="lang-content active" data-lang="en">Select Hotel</span>
+                                <span class="lang-content" data-lang="am">ሆቴል ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="scroll-btn scroll-right">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guides Section -->
+    <section class="guides" id="guides">
+        <div class="container">
+            <div class="lang-content active" data-lang="en">
+                <h2 class="section-title">Expert <span>Local Guides</span></h2>
+                <p style="text-align: center; margin-bottom: 30px;">Choose from our team of experienced, knowledgeable guides specializing in Lalibela's history and spirituality</p>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h2 class="section-title">ባለሙያ <span>የአካባቢ መሪዎች</span></h2>
+                <p style="text-align: center; margin-bottom: 30px;">በላሊበላ ታሪክ እና መንፈሳዊነት ልዩ ባለሙያ ከሆኑ ልምድ ካላቸው መሪዎቻችን መካከል ይምረጡ</p>
+            </div>
+
+            <div class="guides-scroll-container">
+                <button class="scroll-btn scroll-left">‹</button>
+                <div class="guides-scroll" id="guidesScroll">
+                    <!-- Tekle Berhan -->
+                    <div class="guide-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tekle Berhan" class="guide-image">
+                        <div class="guide-info">
+                            <h3>Tekle Berhan</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Religious history expert with 15+ years experience specializing in Lalibela's churches and traditions</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>የሃይማኖት ታሪክ ባለሙያ ከ15 አመት በላይ ልምድ በላሊበላ አብያተ ክርስቲያናት እና ወጎች ላይ ያተኮረ</p>
+                            </div>
+                            <div class="guide-features">
+                                <span class="guide-feature">📚 History</span>
+                                <span class="guide-feature">⛪ Churches</span>
+                                <span class="guide-feature">🗣️ English</span>
+                                <span class="guide-feature">⭐ 4.9</span>
+                            </div>
+                            <div class="guide-rating">★★★★★ (4.9/5)</div>
+                            <div class="guide-price">$30/hour</div>
+                            <button class="btn select-guide" data-guide="Tekle Berhan" data-price="30" data-type="history">
+                                <span class="lang-content active" data-lang="en">Select Guide</span>
+                                <span class="lang-content" data-lang="am">መሪ ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hana Gebre -->
+                    <div class="guide-card">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hana Gebre" class="guide-image">
+                        <div class="guide-info">
+                            <h3>Hana Gebre</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Cultural specialist with deep knowledge of Ethiopian Orthodox traditions and ceremonies</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>የኢትዮጵያ ኦርቶዶክስ ወጎች እና ሥነ ሥርዓቶች ጥልቀት ያለው ዕውቀት ያላት የባህል ባለሙያ</p>
+                            </div>
+                            <div class="guide-features">
+                                <span class="guide-feature">🎭 Culture</span>
+                                <span class="guide-feature">🕯️ Ceremonies</span>
+                                <span class="guide-feature">🗣️ English</span>
+                                <span class="guide-feature">⭐ 4.8</span>
+                            </div>
+                            <div class="guide-rating">★★★★★ (4.8/5)</div>
+                            <div class="guide-price">$32/hour</div>
+                            <button class="btn select-guide" data-guide="Hana Gebre" data-price="32" data-type="culture">
+                                <span class="lang-content active" data-lang="en">Select Guide</span>
+                                <span class="lang-content" data-lang="am">መሪ ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Yonas Assefa -->
+                    <div class="guide-card">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Yonas Assefa" class="guide-image">
+                        <div class="guide-info">
+                            <h3>Yonas Assefa</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Archaeology and architecture specialist, expert in rock-hewn church construction techniques</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>አርኪኦሎጂ እና አርክቴክቸር ባለሙያ፣ በአለት የተፈለፈሉ አብያተ ክርስቲያናት ግንባታ ዘዴዎች ላይ እውቀት ያለው</p>
+                            </div>
+                            <div class="guide-features">
+                                <span class="guide-feature">🏛️ Archaeology</span>
+                                <span class="guide-feature">🔨 Architecture</span>
+                                <span class="guide-feature">🗣️ English</span>
+                                <span class="guide-feature">⭐ 4.7</span>
+                            </div>
+                            <div class="guide-rating">★★★★★ (4.7/5)</div>
+                            <div class="guide-price">$28/hour</div>
+                            <button class="btn select-guide" data-guide="Yonas Assefa" data-price="28" data-type="archaeology">
+                                <span class="lang-content active" data-lang="en">Select Guide</span>
+                                <span class="lang-content" data-lang="am">መሪ ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Abebech Woldie -->
+                    <div class="guide-card">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Abebech Woldie" class="guide-image">
+                        <div class="guide-info">
+                            <h3>Abebech Woldie</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Pilgrimage specialist, expert in religious festivals and spiritual traditions</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>የሐጅ ጉዞ ባለሙያ፣ በሃይማኖታዊ በዓላት እና መንፈሳዊ ወጎች ላይ እውቀት ያላት</p>
+                            </div>
+                            <div class="guide-features">
+                                <span class="guide-feature">🕊️ Pilgrimage</span>
+                                <span class="guide-feature">🎉 Festivals</span>
+                                <span class="guide-feature">🗣️ English</span>
+                                <span class="guide-feature">⭐ 4.9</span>
+                            </div>
+                            <div class="guide-rating">★★★★★ (4.9/5)</div>
+                            <div class="guide-price">$26/hour</div>
+                            <button class="btn select-guide" data-guide="Abebech Woldie" data-price="26" data-type="pilgrimage">
+                                <span class="lang-content active" data-lang="en">Select Guide</span>
+                                <span class="lang-content" data-lang="am">መሪ ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="scroll-btn scroll-right">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transportation Section -->
+    <section class="transportation" id="transport">
+        <div class="container">
+            <div class="lang-content active" data-lang="en">
+                <h2 class="section-title">Reliable <span>Transportation</span> Services</h2>
+                <p style="text-align: center; margin-bottom: 30px;">Choose from our fleet of well-maintained vehicles for your Lalibela pilgrimage</p>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h2 class="section-title">አስተማማኝ <span>መጓጓዣ</span> አገልግሎቶች</h2>
+                <p style="text-align: center; margin-bottom: 30px;">ለላሊበላ ጉዞዎ ከደህንነታቸው የተጠበቀ የመኪና አገልግሎቶቻችን ይምረጡ</p>
+            </div>
+
+            <div class="transport-scroll-container">
+                <button class="scroll-btn scroll-left">‹</button>
+                <div class="transport-scroll" id="transportScroll">
+                    <!-- 4x4 Land Cruiser -->
+                    <div class="transport-card">
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Land Cruiser" class="transport-image">
+                        <div class="transport-info">
+                            <h3>Toyota Land Cruiser</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Sturdy 4x4 vehicle perfect for mountain roads and exploring the rugged terrain around Lalibela</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>ጠንካራ 4x4 ተሽከርካሪ ለተራራ መንገዶች እና በላሊበላ ዙሪያ ያለውን ሸካራ መሬት ለማሰስ ፍጹም</p>
+                            </div>
+                            <div class="transport-features">
+                                <span class="feature">👥 7 Seats</span>
+                                <span class="feature">❄️ AC</span>
+                                <span class="feature">💧 Water</span>
+                                <span class="feature">🛄 Luggage</span>
+                            </div>
+                            <div class="transport-price">$90/day</div>
+                            <button class="btn select-transport" data-vehicle="Toyota Land Cruiser" data-price="90" data-type="4x4">
+                                <span class="lang-content active" data-lang="en">Select Vehicle</span>
+                                <span class="lang-content" data-lang="am">መኪና ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Comfort Sedan -->
+                    <div class="transport-card">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Toyota Corolla" class="transport-image">
+                        <div class="transport-info">
+                            <h3>Toyota Corolla</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Reliable sedan for comfortable travel between Lalibela and nearby towns</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>በላሊበላ እና በአቅራቢያ ከተሞች መካከል ለምቹ ጉዞ አስተማማኝ ሴዳን</p>
+                            </div>
+                            <div class="transport-features">
+                                <span class="feature">👥 4 Seats</span>
+                                <span class="feature">❄️ AC</span>
+                                <span class="feature">📱 Charging</span>
+                                <span class="feature">🛄 Luggage</span>
+                            </div>
+                            <div class="transport-price">$50/day</div>
+                            <button class="btn select-transport" data-vehicle="Toyota Corolla" data-price="50" data-type="sedan">
+                                <span class="lang-content active" data-lang="en">Select Vehicle</span>
+                                <span class="lang-content" data-lang="am">መኪና ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Minibus -->
+                    <div class="transport-card">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hiace Minibus" class="transport-image">
+                        <div class="transport-info">
+                            <h3>Hiace Minibus</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Spacious minibus ideal for pilgrimage groups and family tours</p>
+                            </div>
+                            <div class="lang-content" data-lang="am">
+                                <p>ለሐጅ ቡድኖች እና የቤተሰብ ጉዞዎች ተስማሚ ሰፊ ሚኒባስ</p>
+                            </div>
+                            <div class="transport-features">
+                                <span class="feature">👥 15 Seats</span>
+                                <span class="feature">❄️ AC</span>
+                                <span class="feature">💺 Comfort</span>
+                                <span class="feature">🎒 Storage</span>
+                            </div>
+                            <div class="transport-price">$130/day</div>
+                            <button class="btn select-transport" data-vehicle="Hiace Minibus" data-price="130" data-type="minibus">
+                                <span class="lang-content active" data-lang="en">Select Vehicle</span>
+                                <span class="lang-content" data-lang="am">መኪና ይምረጡ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="scroll-btn scroll-right">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="lang-content active" data-lang="en">
+                <h2 class="section-title">Book Your <span>Pilgrimage</span></h2>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h2 class="section-title">ሐጅ ጉዞዎን <span>ያስይዙ</span></h2>
+            </div>
+            
+            <div class="booking-container">
+                <div class="booking-form">
+                    <form id="tourBookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">
+                                    <span class="lang-content active" data-lang="en">Full Name</span>
+                                    <span class="lang-content" data-lang="am">ሙሉ ስም</span>
+                                </label>
+                                <input type="text" id="fullName" name="fullName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">
+                                    <span class="lang-content active" data-lang="en">Email Address</span>
+                                    <span class="lang-content" data-lang="am">ኢሜይል አድራሻ</span>
+                                </label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">
+                                    <span class="lang-content active" data-lang="en">Phone Number</span>
+                                    <span class="lang-content" data-lang="am">ስልክ ቁጥር</span>
+                                </label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tourDate">
+                                    <span class="lang-content active" data-lang="en">Pilgrimage Date</span>
+                                    <span class="lang-content" data-lang="am">የሐጅ ጉዞ ቀን</span>
+                                </label>
+                                <input type="date" id="tourDate" name="tourDate" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tourDuration">
+                                    <span class="lang-content active" data-lang="en">Tour Duration (Hours)</span>
+                                    <span class="lang-content" data-lang="am">የጉዞ ቆይታ (ሰዓታት)</span>
+                                </label>
+                                <select id="tourDuration" name="tourDuration" class="form-control" required>
+                                    <option value="">
+                                        <span class="lang-content active" data-lang="en">Select Duration</span>
+                                        <span class="lang-content" data-lang="am">ቆይታ ይምረጡ</span>
+                                    </option>
+                                    <option value="2">2 Hours - $40</option>
+                                    <option value="4">4 Hours - $75</option>
+                                    <option value="6">6 Hours - $110</option>
+                                    <option value="8">8 Hours - $140</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="guidePreference">
+                                    <span class="lang-content active" data-lang="en">Guide Preference</span>
+                                    <span class="lang-content" data-lang="am">የመሪ ምርጫ</span>
+                                </label>
+                                <select id="guidePreference" name="guidePreference" class="form-control" required>
+                                    <option value="">
+                                        <span class="lang-content active" data-lang="en">Select a Guide</span>
+                                        <span class="lang-content" data-lang="am">መሪ ይምረጡ</span>
+                                    </option>
+                                    <option value="Tekle Berhan">Tekle Berhan - Religious History ($30/hr)</option>
+                                    <option value="Hana Gebre">Hana Gebre - Cultural Specialist ($32/hr)</option>
+                                    <option value="Yonas Assefa">Yonas Assefa - Archaeology Expert ($28/hr)</option>
+                                    <option value="Abebech Woldie">Abebech Woldie - Pilgrimage Guide ($26/hr)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="hotelPreference">
+                                    <span class="lang-content active" data-lang="en">Hotel Preference</span>
+                                    <span class="lang-content" data-lang="am">የሆቴል ምርጫ</span>
+                                </label>
+                                <select id="hotelPreference" name="hotelPreference" class="form-control">
+                                    <option value="">
+                                        <span class="lang-content active" data-lang="en">No Hotel Needed</span>
+                                        <span class="lang-content" data-lang="am">ሆቴል አያስፈልግም</span>
+                                    </option>
+                                    <option value="Maribela Hotel">Maribela Hotel - $130/night</option>
+                                    <option value="Panoramic Hotel">Panoramic Hotel - $90/night</option>
+                                    <option value="Lalibela Lodge">Lalibela Lodge - $70/night</option>
+                                    <option value="Jerusalem Hotel">Jerusalem Hotel - $55/night</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transportPreference">
+                                    <span class="lang-content active" data-lang="en">Transport Preference</span>
+                                    <span class="lang-content" data-lang="am">የመጓጓዣ ምርጫ</span>
+                                </label>
+                                <select id="transportPreference" name="transportPreference" class="form-control">
+                                    <option value="">
+                                        <span class="lang-content active" data-lang="en">No Transport Needed</span>
+                                        <span class="lang-content" data-lang="am">መጓጓዣ አያስፈልግም</span>
+                                    </option>
+                                    <option value="Toyota Land Cruiser">Toyota Land Cruiser - $90/day</option>
+                                    <option value="Toyota Corolla">Toyota Corolla - $50/day</option>
+                                    <option value="Hiace Minibus">Hiace Minibus - $130/day</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="travelers">
+                                    <span class="lang-content active" data-lang="en">Number of Travelers</span>
+                                    <span class="lang-content" data-lang="am">የተጓዦች ብዛት</span>
+                                </label>
+                                <select id="travelers" name="travelers" class="form-control" required>
+                                    <option value="" disabled selected>
+                                        <span class="lang-content active" data-lang="en">Select number of travelers</span>
+                                        <span class="lang-content" data-lang="am">የተጓዦች ብዛት ይምረጡ</span>
+                                    </option>
+                                    <option value="1">1 Traveler</option>
+                                    <option value="2">2 Travelers</option>
+                                    <option value="3">3 Travelers</option>
+                                    <option value="4">4 Travelers</option>
+                                    <option value="5+">5+ Travelers</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="nights">
+                                    <span class="lang-content active" data-lang="en">Number of Nights</span>
+                                    <span class="lang-content" data-lang="am">የሌሊት ብዛት</span>
+                                </label>
+                                <select id="nights" name="nights" class="form-control">
+                                    <option value="0">0 Nights</option>
+                                    <option value="1">1 Night</option>
+                                    <option value="2">2 Nights</option>
+                                    <option value="3">3 Nights</option>
+                                    <option value="4">4 Nights</option>
+                                    <option value="5+">5+ Nights</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialRequests">
+                                <span class="lang-content active" data-lang="en">Special Requests</span>
+                                <span class="lang-content" data-lang="am">ልዩ ጥያቄዎች</span>
+                            </label>
+                            <textarea id="specialRequests" name="specialRequests" class="form-control" rows="4" placeholder="E.g., religious service attendance, specific church preferences, accessibility needs..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmationMethod">
+                                <span class="lang-content active" data-lang="en">Confirmation Method</span>
+                                <span class="lang-content" data-lang="am">የማረጋገጫ ዘዴ</span>
+                            </label>
+                            <div style="display: flex; gap: 20px;">
+                                <label style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" id="emailConfirmation" name="confirmationMethod" value="email" checked>
+                                    <span>Email</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" id="smsConfirmation" name="confirmationMethod" value="sms">
+                                    <span>SMS</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span class="lang-content active" data-lang="en">Complete Booking</span>
+                            <span class="lang-content" data-lang="am">ቅጥር ያጠናቅቁ</span>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="booking-summary">
+                    <h3>
+                        <span class="lang-content active" data-lang="en">Booking Summary</span>
+                        <span class="lang-content" data-lang="am">የቅጥር ማጠቃለያ</span>
+                    </h3>
+                    <div id="summaryDetails">
+                        <p>
+                            <span class="lang-content active" data-lang="en">Select a guide and duration to see pricing</span>
+                            <span class="lang-content" data-lang="am">ዋጋን ለማየት መሪ እና ቆይታ ይምረጡ</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="payment">
+        <div class="container">
+            <div class="lang-content active" data-lang="en">
+                <h2 class="section-title">Secure <span>Payment</span> Methods</h2>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h2 class="section-title">ደህንነቱ የተጠበቀ <span>ክፍያ</span> ዘዴዎች</h2>
+            </div>
+            
+            <div class="payment-methods">
+                <div class="payment-method" id="paypal-method">
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="payment-method" id="mastercard-method">
+                    <i class="fab fa-cc-mastercard"></i>
+                    <span>MasterCard</span>
+                </div>
+                <div class="payment-method" id="telebirr-method">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Telebirr</span>
+                </div>
+                <div class="payment-method" id="cbe-method">
+                    <i class="fas fa-university"></i>
+                    <span>CBE</span>
+                </div>
+            </div>
+            
+            <!-- PayPal Form -->
+            <form class="payment-form active" id="paypal-form">
+                <h3 style="text-align: center; margin-bottom: 20px; color: var(--primary);">PayPal Payment</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="paypal-email">PayPal Email</label>
+                        <input type="email" id="paypal-email" class="form-control" placeholder="Enter your PayPal email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paypal-password">PayPal Password</label>
+                        <input type="password" id="paypal-password" class="form-control" placeholder="Enter your PayPal password" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Pay with PayPal</button>
+            </form>
+            
+            <!-- MasterCard Form -->
+            <form class="payment-form" id="mastercard-form">
+                <h3 style="text-align: center; margin-bottom: 20px; color: var(--primary);">MasterCard Payment</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cardName">Name on Card</label>
+                        <input type="text" id="cardName" class="form-control" placeholder="Enter name as shown on card" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" class="form-control" placeholder="Enter card number" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date</label>
+                        <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" class="form-control" placeholder="CVV" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Pay with MasterCard</button>
+            </form>
+            
+            <!-- Telebirr Form -->
+            <form class="payment-form" id="telebirr-form">
+                <h3 style="text-align: center; margin-bottom: 20px; color: var(--primary);">Telebirr Payment</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telebirr-phone">Phone Number</label>
+                        <input type="tel" id="telebirr-phone" class="form-control" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telebirr-pin">PIN</label>
+                        <input type="password" id="telebirr-pin" class="form-control" placeholder="Enter your Telebirr PIN" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Pay with Telebirr</button>
+            </form>
+            
+            <!-- CBE Form -->
+            <form class="payment-form" id="cbe-form">
+                <h3 style="text-align: center; margin-bottom: 20px; color: var(--primary);">CBE Payment</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cbe-account">Account Number</label>
+                        <input type="text" id="cbe-account" class="form-control" placeholder="Enter your CBE account number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cbe-password">Password</label>
+                        <input type="password" id="cbe-password" class="form-control" placeholder="Enter your CBE password" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Pay with CBE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Premium Section -->
+    <section class="premium-section" id="premium">
+        <div class="container">
+            <div class="lang-content active" data-lang="en">
+                <h2 class="section-title">Premium <span>Pilgrimage</span> Experience</h2>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h2 class="section-title">ፕሪሚየም <span>ሐጅ ጉዞ</span> ልምድ</h2>
+            </div>
+            <div class="premium-card">
+                <div class="lang-content active" data-lang="en">
+                    <h3>Special Spiritual Services & Premium Accommodations</h3>
+                    <p>Enhance your pilgrimage with our premium services tailored to your spiritual needs.</p>
+                </div>
+                <div class="lang-content" data-lang="am">
+                    <h3>ልዩ መንፈሳዊ አገልግሎቶች እና ፕሪሚየም መኖሪያዎች</h3>
+                    <p>ለመንፈሳዊ ፍላጎቶችዎ የተበጁትን ፕሪሚየም አገልግሎቶቻችንን በመጠቀም የሐጅ ጉዞዎን ያሻሽሉ።</p>
+                </div>
+                
+                <ul class="premium-features">
+                    <li><i class="fas fa-check"></i> 
+                        <span class="lang-content active" data-lang="en">Private guided tours with expert religious historians</span>
+                        <span class="lang-content" data-lang="am">በሃይማኖት ታሪክ ባለሙያዎች የተሞሉ የግል የጉዞ መሪዎች</span>
+                    </li>
+                    <li><i class="fas fa-check"></i> 
+                        <span class="lang-content active" data-lang="en">Early morning access to churches for private prayer</span>
+                        <span class="lang-content" data-lang="am">ለግል ጸሎት ማለዳ ላይ ወደ አብያተ ክርስቲያናት መግቢያ</span>
+                    </li>
+                    <li><i class="fas fa-check"></i> 
+                        <span class="lang-content active" data-lang="en">Participation in traditional religious ceremonies</span>
+                        <span class="lang-content" data-lang="am">በባህላዊ ሃይማኖታዊ ሥነ ሥርዓቶች ውስጥ መሳተፍ</span>
+                    </li>
+                    <li><i class="fas fa-check"></i> 
+                        <span class="lang-content active" data-lang="en">Luxury accommodation with spiritual ambiance</span>
+                        <span class="lang-content" data-lang="am">መንፈሳዊ አየር ያለው ለክህለ ሀገር መኖሪያ</span>
+                    </li>
+                    <li><i class="fas fa-check"></i> 
+                        <span class="lang-content active" data-lang="en">Traditional Ethiopian coffee ceremonies with priests</span>
+                        <span class="lang-content" data-lang="am">ከካህናት ጋር ባህላዊ የኢትዮጵያ ቡና ሥነ ሥርዓት</span>
+                    </li>
+                    <li><i class="fas fa-check"></i> 
+                        <span class="lang-content active" data-lang="en">24/7 dedicated pilgrimage coordinator</span>
+                        <span class="lang-content" data-lang="am">24/7 የተወሰነ የሐጅ ጉዞ አስተባባሪ</span>
+                    </li>
+                </ul>
+                
+                <div class="form-group">
+                    <label for="specialRequests">
+                        <span class="lang-content active" data-lang="en">Special Spiritual Requests</span>
+                        <span class="lang-content" data-lang="am">ልዩ መንፈሳዊ ጥያቄዎች</span>
+                    </label>
+                    <textarea id="specialRequests" class="form-control" rows="5" placeholder="Tell us about any special spiritual needs or requests for your pilgrimage..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" style="margin-top: 20px;">
+                    <span class="lang-content active" data-lang="en">Submit Premium Request</span>
+                    <span class="lang-content" data-lang="am">ፕሪሚየም ጥያቄ አስገባ</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rating Section -->
+    <section class="rating-section" id="rating">
+        <div class="container">
+            <div class="lang-content active" data-lang="en">
+                <h2 class="section-title">Pilgrim <span>Satisfaction</span></h2>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h2 class="section-title">ሐጅ ጉዞ <span>ደንበኛ የማሟያ</span></h2>
+            </div>
+            <div class="rating-card">
+                <div class="lang-content active" data-lang="en">
+                    <h3>Rate Your Pilgrimage Experience</h3>
+                    <p>We value your feedback. Please rate your experience with ETHIO TOUR GUIDE CO-OPERATIVE to help us improve our spiritual services.</p>
+                </div>
+                <div class="lang-content" data-lang="am">
+                    <h3>የሐጅ ጉዞ ልምድዎን ደረጃ ይስጡ</h3>
+                    <p>የእርስዎን አስተያየት እንገምታለን። መንፈሳዊ አገልግሎቶቻችንን ለማሻሻል ከETHIO TOUR GUIDE CO-OPERATIVE ጋር ያለዎትን ልምድ ደረጃ ይስጡ።</p>
+                </div>
+                
+                <div class="rating-stars">
+                    <span class="rating-star" data-rating="1">★</span>
+                    <span class="rating-star" data-rating="2">★</span>
+                    <span class="rating-star" data-rating="3">★</span>
+                    <span class="rating-star" data-rating="4">★</span>
+                    <span class="rating-star" data-rating="5">★</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ratingComments">
+                        <span class="lang-content active" data-lang="en">Comments (Optional)</span>
+                        <span class="lang-content" data-lang="am">አስተያየቶች (አማራጭ)</span>
+                    </label>
+                    <textarea id="ratingComments" class="form-control" rows="4" placeholder="Tell us more about your spiritual journey..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitRating">
+                    <span class="lang-content active" data-lang="en">Submit Rating</span>
+                    <span class="lang-content" data-lang="am">ደረጃ አስገባ</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ETHIO TOUR GUIDE CO-OPERATIVE</h3>
+                    <div class="lang-content active" data-lang="en">
+                        <p>Your gateway to exploring the sacred wonders and spiritual richness of Lalibela, Ethiopia's holy city.</p>
+                    </div>
+                    <div class="lang-content" data-lang="am">
+                        <p>የኢትዮጵያን ቅድስት ከተማ የሆነችውን የላሊበላን ቅዱሳን ድንቆች እና መንፈሳዊ ሀብት ለማሰስ መግቢያዎ።</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>
+                        <span class="lang-content active" data-lang="en">Quick Links</span>
+                        <span class="lang-content" data-lang="am">ፈጣን አገናኞች</span>
+                    </h3>
+                    <ul class="footer-links">
+                        <li><a href="#">
+                            <span class="lang-content active" data-lang="en">Home</span>
+                            <span class="lang-content" data-lang="am">መግቢያ</span>
+                        </a></li>
+                        <li><a href="#destinations">
+                            <span class="lang-content active" data-lang="en">Sacred Sites</span>
+                            <span class="lang-content" data-lang="am">ቅዱሳን ቦታዎች</span>
+                        </a></li>
+                        <li><a href="#hotels">
+                            <span class="lang-content active" data-lang="en">Hotels</span>
+                            <span class="lang-content" data-lang="am">ሆቴሎች</span>
+                        </a></li>
+                        <li><a href="#guides">
+                            <span class="lang-content active" data-lang="en">Our Guides</span>
+                            <span class="lang-content" data-lang="am">መሪዎቻችን</span>
+                        </a></li>
+                        <li><a href="#transport">
+                            <span class="lang-content active" data-lang="en">Transport</span>
+                            <span class="lang-content" data-lang="am">መጓጓዣ</span>
+                        </a></li>
+                        <li><a href="#booking">
+                            <span class="lang-content active" data-lang="en">Book Pilgrimage</span>
+                            <span class="lang-content" data-lang="am">ሐጅ ጉዞ ያስይዙ</span>
+                        </a></li>
+                        <li><a href="#rating">
+                            <span class="lang-content active" data-lang="en">Rate Us</span>
+                            <span class="lang-content" data-lang="am">ደረጃ ይስጡ</span>
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>
+                        <span class="lang-content active" data-lang="en">Contact Info</span>
+                        <span class="lang-content" data-lang="am">የመገኛ መረጃ</span>
+                    </h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Lalibela, Ethiopia</li>
+                        <li><i class="fas fa-phone"></i> +251 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@ethiotourguide.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 ETHIO TOUR GUIDE CO-OPERATIVE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="lang-content active" data-lang="en">
+                <h3>Pilgrimage Booking Submitted Successfully!</h3>
+                <p>Thank you for your pilgrimage request. We will contact you within 24 hours to confirm your spiritual journey details.</p>
+                <p>A confirmation email has been sent to your email address.</p>
+                <p id="smsConfirmationText" style="display: none;">An SMS confirmation has also been sent to your phone.</p>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h3>የሐጅ ጉዞ ቅጥር በተሳካ ሁኔታ ቀርቧል!</h3>
+                <p>የሐጅ ጉዞ ጥያቄዎን ስለጠቀሙ እናመሰግናለን። የመንፈሳዊ ጉዞዎን ዝርዝሮች ለማረጋገጥ በ24 ሰዓት ውስጥ እንገናኝዎታለን።</p>
+                <p>የማረጋገጫ ኢሜይል ወደ ኢሜይል አድራሻዎ ተልኳል።</p>
+                <p id="smsConfirmationTextAm" style="display: none;">የማረጋገጫ ኤስኤምኤስ ደግሞ ወደ ስልክዎ ቁጥር ተልኳል።</p>
+            </div>
+            <button class="btn btn-primary" id="closeSuccessModal">
+                <span class="lang-content active" data-lang="en">OK</span>
+                <span class="lang-content" data-lang="am">እሺ</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Rating Success Modal -->
+    <div class="modal" id="ratingSuccessModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="lang-content active" data-lang="en">
+                <h3>Thank You for Your Feedback!</h3>
+                <p>Your rating has been submitted successfully. We appreciate your feedback and will use it to improve our spiritual services.</p>
+            </div>
+            <div class="lang-content" data-lang="am">
+                <h3>ለአስተያየትዎ እናመሰግናለን!</h3>
+                <p>ደረጃዎ በተሳካ ሁኔታ ቀርቧል። አስተያየትዎን እንገምታለን እና መንፈሳዊ አገልግሎቶቻችንን ለማሻሻል እንጠቀምበታለን።</p>
+            </div>
+            <button class="btn btn-primary" id="closeRatingSuccessModal">
+                <span class="lang-content active" data-lang="en">OK</span>
+                <span class="lang-content" data-lang="am">እሺ</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Modal Elements
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+        const closeLogin = document.getElementById('close-login');
+        const closeRegister = document.getElementById('close-register');
+        const switchToRegister = document.getElementById('switch-to-register');
+        const switchToLogin = document.getElementById('switch-to-login');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const userInfo = document.getElementById('user-info');
+        const userName = document.getElementById('user-name');
+        const logoutBtn = document.getElementById('logout-btn');
+        const authButtons = document.querySelector('.auth-buttons');
+
+        // Show Login Modal
+        loginBtn.addEventListener('click', function() {
+            loginModal.style.display = 'flex';
+        });
+
+        // Show Register Modal
+        registerBtn.addEventListener('click', function() {
+            registerModal.style.display = 'flex';
+        });
+
+        // Close Login Modal
+        closeLogin.addEventListener('click', function() {
+            loginModal.style.display = 'none';
+        });
+
+        // Close Register Modal
+        closeRegister.addEventListener('click', function() {
+            registerModal.style.display = 'none';
+        });
+
+        // Switch to Register Form
+        switchToRegister.addEventListener('click', function() {
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'flex';
+        });
+
+        // Switch to Login Form
+        switchToLogin.addEventListener('click', function() {
+            registerModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (event.target === registerModal) {
+                registerModal.style.display = 'none';
+            }
+        });
+
+        // Login Form Submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation
+            if (email && password) {
+                // In a real application, you would send this data to a server
+                // For demo purposes, we'll just simulate a successful login
+                const userEmail = email.split('@')[0];
+                userName.textContent = `Welcome, ${userEmail}`;
+                userInfo.style.display = 'flex';
+                authButtons.style.display = 'none';
+                loginModal.style.display = 'none';
+                
+                // Show success message
+                alert('Login successful! Welcome to ETHIO TOUR GUIDE CO-OPERATIVE.');
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Register Form Submission
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm').value;
+            
+            // Simple validation
+            if (name && email && password && confirmPassword) {
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match.');
+                    return;
+                }
+                
+                // In a real application, you would send this data to a server
+                // For demo purposes, we'll just simulate a successful registration
+                userName.textContent = `Welcome, ${name}`;
+                userInfo.style.display = 'flex';
+                authButtons.style.display = 'none';
+                registerModal.style.display = 'none';
+                
+                // Show success message
+                alert('Registration successful! Welcome to ETHIO TOUR GUIDE CO-OPERATIVE.');
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Logout Functionality
+        logoutBtn.addEventListener('click', function() {
+            userInfo.style.display = 'none';
+            authButtons.style.display = 'block';
+            
+            // Show logout message
+            alert('You have been logged out successfully.');
+        });
+
+        // Language Switching Functionality
+        document.querySelectorAll('.lang-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                
+                // Update active language button
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Update navigation text
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    const enText = link.getAttribute('data-en');
+                    const amText = link.getAttribute('data-am');
+                    if (enText && amText) {
+                        link.textContent = lang === 'en' ? enText : amText;
+                    }
+                });
+                
+                // Show/hide language content
+                document.querySelectorAll('.lang-content').forEach(content => {
+                    content.classList.remove('active');
+                    if (content.getAttribute('data-lang') === lang) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // Update booking summary with current language
+                updateBookingSummary();
+            });
+        });
+
+        // Hotels Scrolling Functionality
+        const hotelsScroll = document.getElementById('hotelsScroll');
+        const hotelsScrollLeftBtn = document.querySelector('.hotels-scroll-container .scroll-left');
+        const hotelsScrollRightBtn = document.querySelector('.hotels-scroll-container .scroll-right');
+
+        hotelsScrollLeftBtn.addEventListener('click', () => {
+            hotelsScroll.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+
+        hotelsScrollRightBtn.addEventListener('click', () => {
+            hotelsScroll.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+
+        // Transportation Scrolling Functionality
+        const transportScroll = document.getElementById('transportScroll');
+        const transportScrollLeftBtn = document.querySelector('.transport-scroll-container .scroll-left');
+        const transportScrollRightBtn = document.querySelector('.transport-scroll-container .scroll-right');
+
+        transportScrollLeftBtn.addEventListener('click', () => {
+            transportScroll.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+
+        transportScrollRightBtn.addEventListener('click', () => {
+            transportScroll.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+
+        // Guides Scrolling Functionality
+        const guidesScroll = document.getElementById('guidesScroll');
+        const guidesScrollLeftBtn = document.querySelector('.guides-scroll-container .scroll-left');
+        const guidesScrollRightBtn = document.querySelector('.guides-scroll-container .scroll-right');
+
+        guidesScrollLeftBtn.addEventListener('click', () => {
+            guidesScroll.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+
+        guidesScrollRightBtn.addEventListener('click', () => {
+            guidesScroll.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+
+        // Hotel Selection
+        document.querySelectorAll('.select-hotel').forEach(button => {
+            button.addEventListener('click', function() {
+                const hotelName = this.getAttribute('data-hotel');
+                const hotelPrice = this.getAttribute('data-price');
+                document.getElementById('hotelPreference').value = hotelName;
+                updateBookingSummary();
+                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Transport Selection
+        document.querySelectorAll('.select-transport').forEach(button => {
+            button.addEventListener('click', function() {
+                const vehicleName = this.getAttribute('data-vehicle');
+                const vehiclePrice = this.getAttribute('data-price');
+                document.getElementById('transportPreference').value = vehicleName;
+                updateBookingSummary();
+                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Guide Selection
+        document.querySelectorAll('.select-guide').forEach(button => {
+            button.addEventListener('click', function() {
+                const guideName = this.getAttribute('data-guide');
+                const guidePrice = this.getAttribute('data-price');
+                document.getElementById('guidePreference').value = guideName;
+                updateBookingSummary();
+                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Update Booking Summary
+        function updateBookingSummary() {
+            const duration = document.getElementById('tourDuration').value;
+            const guide = document.getElementById('guidePreference').value;
+            const hotel = document.getElementById('hotelPreference').value;
+            const transport = document.getElementById('transportPreference').value;
+            const nights = document.getElementById('nights').value;
+            const summaryElement = document.getElementById('summaryDetails');
+            const currentLang = document.querySelector('.lang-btn.active').getAttribute('data-lang');
+            
+            let guideRate = 0;
+            if (guide === 'Tekle Berhan') guideRate = 30;
+            else if (guide === 'Hana Gebre') guideRate = 32;
+            else if (guide === 'Yonas Assefa') guideRate = 28;
+            else if (guide === 'Abebech Woldie') guideRate = 26;
+            
+            let hotelCost = 0;
+            if (hotel === 'Maribela Hotel') hotelCost = 130;
+            else if (hotel === 'Panoramic Hotel') hotelCost = 90;
+            else if (hotel === 'Lalibela Lodge') hotelCost = 70;
+            else if (hotel === 'Jerusalem Hotel') hotelCost = 55;
+            
+            let transportCost = 0;
+            if (transport === 'Toyota Land Cruiser') transportCost = 90;
+            else if (transport === 'Toyota Corolla') transportCost = 50;
+            else if (transport === 'Hiace Minibus') transportCost = 130;
+            
+            const tourCost = duration * guideRate;
+            const totalHotelCost = hotelCost * nights;
+            const totalCost = tourCost + totalHotelCost + transportCost;
+            
+            if (duration && guide) {
+                const durationText = currentLang === 'en' ? 'Tour Duration:' : 'የጉዞ ቆይታ:';
+                const guideText = currentLang === 'en' ? 'Selected Guide:' : 'የተመረጠ መሪ:';
+                const guideFeeText = currentLang === 'en' ? 'Guide Fee:' : 'የመሪ ክፍያ:';
+                const tourCostText = currentLang === 'en' ? 'Tour Cost:' : 'የጉዞ ወጪ:';
+                const hotelText = currentLang === 'en' ? 'Hotel:' : 'ሆቴል:';
+                const nightsText = currentLang === 'en' ? 'Nights:' : 'ሌሊታት:';
+                const hotelCostText = currentLang === 'en' ? 'Hotel Cost:' : 'የሆቴል ወጪ:';
+                const transportText = currentLang === 'en' ? 'Transport:' : 'መጓጓዣ:';
+                const totalText = currentLang === 'en' ? 'Total Cost:' : 'ጠቅላላ ወጪ:';
+                
+                let summaryHTML = 
+                    `<div class="summary-item">
+                        <span>${durationText}</span>
+                        <span>${duration} ${currentLang === 'en' ? 'hours' : 'ሰዓታት'}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>${guideText}</span>
+                        <span>${guide}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>${guideFeeText}</span>
+                        <span>$${guideRate}/${currentLang === 'en' ? 'hour' : 'ሰዓት'}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>${tourCostText}</span>
+                        <span>$${tourCost}</span>
+                    </div>`;
+                
+                if (hotel && nights > 0) {
+                    summaryHTML += 
+                    `<div class="summary-item">
+                        <span>${hotelText}</span>
+                        <span>${hotel}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>${nightsText}</span>
+                        <span>${nights} ${currentLang === 'en' ? 'nights' : 'ሌሊታት'}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>${hotelCostText}</span>
+                        <span>$${totalHotelCost}</span>
+                    </div>`;
+                }
+                
+                if (transport) {
+                    summaryHTML += 
+                    `<div class="summary-item">
+                        <span>${transportText}</span>
+                        <span>${transport}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Transport Cost:</span>
+                        <span>$${transportCost}</span>
+                    </div>`;
+                }
+                
+                summaryHTML += 
+                    `<div class="summary-item total">
+                        <span>${totalText}</span>
+                        <span>$${totalCost}</span>
+                    </div>`;
+                
+                summaryElement.innerHTML = summaryHTML;
+            } else {
+                const noSelectionText = currentLang === 'en' 
+                    ? 'Select a guide and duration to see pricing' 
+                    : 'ዋጋን ለማየት መሪ እና ቆይታ ይምረጡ';
+                summaryElement.innerHTML = `<p>${noSelectionText}</p>`;
+            }
+        }
+
+        // Update event listeners
+        document.getElementById('transportPreference').addEventListener('change', updateBookingSummary);
+        document.getElementById('guidePreference').addEventListener('change', updateBookingSummary);
+        document.getElementById('tourDuration').addEventListener('change', updateBookingSummary);
+        document.getElementById('hotelPreference').addEventListener('change', updateBookingSummary);
+        document.getElementById('nights').addEventListener('change', updateBookingSummary);
+
+        // Payment Method Selection
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        const paymentForms = document.querySelectorAll('.payment-form');
+        
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', function() {
+                // Remove active class from all methods
+                paymentMethods.forEach(m => m.classList.remove('active'));
+                // Add active class to clicked method
+                this.classList.add('active');
+                
+                // Hide all forms
+                paymentForms.forEach(form => form.classList.remove('active'));
+                
+                // Show corresponding form
+                const methodId = this.id;
+                const formId = methodId.replace('-method', '-form');
+                document.getElementById(formId).classList.add('active');
+            });
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Set minimum date for tour booking to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('tourDate').min = today;
+
+        // Form Submission with PHP simulation
+        document.getElementById('tourBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                tourDate: document.getElementById('tourDate').value,
+                tourDuration: document.getElementById('tourDuration').value,
+                guidePreference: document.getElementById('guidePreference').value,
+                hotelPreference: document.getElementById('hotelPreference').value,
+                transportPreference: document.getElementById('transportPreference').value,
+                travelers: document.getElementById('travelers').value,
+                nights: document.getElementById('nights').value,
+                specialRequests: document.getElementById('specialRequests').value,
+                emailConfirmation: document.getElementById('emailConfirmation').checked,
+                smsConfirmation: document.getElementById('smsConfirmation').checked
+            };
+            
+            // In a real application, you would send this data to a PHP server
+            // For this demo, we'll just show a success message
+            console.log('Form data to be sent to server:', formData);
+            
+            // Show SMS confirmation text if selected
+            if (formData.smsConfirmation) {
+                document.getElementById('smsConfirmationText').style.display = 'block';
+                document.getElementById('smsConfirmationTextAm').style.display = 'block';
+            } else {
+                document.getElementById('smsConfirmationText').style.display = 'none';
+                document.getElementById('smsConfirmationTextAm').style.display = 'none';
+            }
+            
+            // Show success modal
+            document.getElementById('successModal').style.display = 'flex';
+            
+            // Reset form
+            this.reset();
+            const currentLang = document.querySelector('.lang-btn.active').getAttribute('data-lang');
+            const noSelectionText = currentLang === 'en' 
+                ? 'Select a guide and duration to see pricing' 
+                : 'ዋጋን ለማየት መሪ እና ቆይታ ይምረጡ';
+            document.getElementById('summaryDetails').innerHTML = `<p>${noSelectionText}</p>`;
+        });
+
+        // Rating Stars Functionality
+        const ratingStars = document.querySelectorAll('.rating-star');
+        let selectedRating = 0;
+        
+        ratingStars.forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = this.getAttribute('data-rating');
+                
+                // Update star appearance
+                ratingStars.forEach(s => {
+                    if (s.getAttribute('data-rating') <= selectedRating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const rating = this.getAttribute('data-rating');
+                
+                ratingStars.forEach(s => {
+                    if (s.getAttribute('data-rating') <= rating) {
+                        s.style.color = 'var(--secondary)';
+                    } else {
+                        s.style.color = '#ddd';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseout', function() {
+                ratingStars.forEach(s => {
+                    if (s.getAttribute('data-rating') <= selectedRating) {
+                        s.style.color = 'var(--secondary)';
+                    } else {
+                        s.style.color = '#ddd';
+                    }
+                });
+            });
+        });
+
+        // Submit Rating
+        document.getElementById('submitRating').addEventListener('click', function() {
+            if (selectedRating === 0) {
+                const currentLang = document.querySelector('.lang-btn.active').getAttribute('data-lang');
+                const message = currentLang === 'en' 
+                    ? 'Please select a rating before submitting.' 
+                    : 'እባክዎ ከማስገባትዎ በፊት ደረጃ ይምረጡ።';
+                alert(message);
+                return;
+            }
+            
+            const comments = document.getElementById('ratingComments').value;
+            
+            // In a real application, you would send this data to a server
+            console.log('Rating submitted:', {
+                rating: selectedRating,
+                comments: comments
+            });
+            
+            // Show success modal
+            document.getElementById('ratingSuccessModal').style.display = 'flex';
+            
+            // Reset form
+            ratingStars.forEach(s => s.classList.remove('active'));
+            selectedRating = 0;
+            document.getElementById('ratingComments').value = '';
+        });
+
+        // Close modal functionality
+        document.querySelectorAll('.close-modal').forEach(closeBtn => {
+            closeBtn.addEventListener('click', function() {
+                this.closest('.modal').style.display = 'none';
+            });
+        });
+        
+        document.getElementById('closeSuccessModal').addEventListener('click', function() {
+            document.getElementById('successModal').style.display = 'none';
+        });
+        
+        document.getElementById('closeRatingSuccessModal').addEventListener('click', function() {
+            document.getElementById('ratingSuccessModal').style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('successModal')) {
+                document.getElementById('successModal').style.display = 'none';
+            }
+            if (e.target === document.getElementById('ratingSuccessModal')) {
+                document.getElementById('ratingSuccessModal').style.display = 'none';
+            }
+        });
+
+        // Form Validation (basic) for other forms
+        document.querySelectorAll('form').forEach(form => {
+            if (form.id !== 'login-form' && form.id !== 'register-form' && form.id !== 'tourBookingForm') {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Form submitted successfully! In a real application, this would process your request.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+```
